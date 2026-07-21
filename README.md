@@ -2,7 +2,7 @@
 
 A multi-phase data science case study for a fictional retail bank, "Thuso Bank," covering
 supervised default-risk prediction, unsupervised customer segmentation, and the integration
-of the two into a single business recommendation — including where they honestly *don't*
+of the two into a single business recommendation, including where they honestly *don't*
 combine the way you'd expect.
 
 Built by **Gopolang Mmutlwane**.
@@ -11,7 +11,7 @@ Built by **Gopolang Mmutlwane**.
 
 Thuso Bank needs two things: (1) a way to predict which loan applicants are likely to
 default, and (2) a way to segment its existing customer base for targeted marketing. Both
-have to hold up to scrutiny — South Africa's National Credit Act (NCA) requires lenders to
+have to hold up to scrutiny, South Africa's National Credit Act (NCA) requires lenders to
 justify credit decisions, and POPIA restricts fully-automated decisions with legal or
 significant effects on a person.
 
@@ -23,9 +23,9 @@ each pipeline into something defensible.
 
 | Notebook | What it does |
 |---|---|
-| [`01_neural_net_debug_and_fix.ipynb`](notebooks/01_neural_net_debug_and_fix.ipynb) | Diagnoses and fixes a broken default-prediction network — identifier leakage, ordinal encoding of nominal categories, wrong loss/output activation, no regularisation, no class-imbalance handling, test-set leakage. Full defect log included. |
+| [`01_neural_net_debug_and_fix.ipynb`](notebooks/01_neural_net_debug_and_fix.ipynb) | Diagnoses and fixes a broken default-prediction network: identifier leakage, ordinal encoding of nominal categories, wrong loss/output activation, no regularisation, no class-imbalance handling, test-set leakage. Full defect log included. |
 | [`02_model_evaluation_shap.ipynb`](notebooks/02_model_evaluation_shap.ipynb) | Evaluates the corrected model with confusion matrix, ROC/PR curves, and SHAP for per-applicant explainability (needed for NCA-compliant adverse-decision explanations). |
-| [`03_kmeans_debug_and_fix.ipynb`](notebooks/03_kmeans_debug_and_fix.ipynb) | Diagnoses and fixes an unstable K-Means segmentation script — identifier used as a feature, missing values dropped instead of imputed, a categorical field silently discarded, single-run random initialisation. |
+| [`03_kmeans_debug_and_fix.ipynb`](notebooks/03_kmeans_debug_and_fix.ipynb) | Diagnoses and fixes an unstable K-Means segmentation script: identifier used as a feature, missing values dropped instead of imputed, a categorical field silently discarded, single-run random initialisation. |
 | [`04_kmeans_segmentation_pipeline.ipynb`](notebooks/04_kmeans_segmentation_pipeline.ipynb) | Builds a defensible K-Means segmentation: K chosen by elbow + silhouette evidence, stability-checked across seeds, segments profiled and named. |
 | [`05_hierarchical_clustering.ipynb`](notebooks/05_hierarchical_clustering.ipynb) | Builds a hierarchical clustering segmentation (Ward's linkage) as an independent check on the K-Means result. |
 | [`06_linkage_method_comparison.ipynb`](notebooks/06_linkage_method_comparison.ipynb) | Compares four linkage methods (Ward's, average, complete, weighted) on size balance and silhouette score, identifies and verifies an outlier customer, and justifies the final choice of linkage and K. |
